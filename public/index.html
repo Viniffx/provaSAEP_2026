@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#266d50">
+  <title>VetCare | Gestao veterinaria</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main id="login-view" class="login-layout" hidden>
+    <section class="login-card">
+      <a class="brand brand-login" href="/" aria-label="VetCare inicio">
+        <span>vetcare<span class="brand-dot"></span></span>
+      </a>
+      <p class="eyebrow">GESTAO VETERINARIA</p>
+
+      <form id="login-form" class="form-stack">
+        <label for="login-email">E-mail</label>
+        <input id="login-email" name="email" type="email" autocomplete="username" required>
+        <label for="login-password">Senha</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        <p id="login-error" class="form-error" role="alert"></p>
+        <button class="button button-primary button-wide" type="submit">Entrar na plataforma <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+  </main>
+
+  <div id="app-view" class="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="dashboard"><span>vetcare<span class="brand-dot"></span></span></a>
+      <p class="nav-label">MENU PRINCIPAL</p>
+      <nav class="main-nav" aria-label="Menu principal">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">⌂</span> Visao geral</button>
+        <button class="nav-link" data-page="tutors"><span class="nav-icon">♙</span> Tutores</button>
+        <button class="nav-link" data-page="pets"><span class="nav-icon">♡</span> Pets</button>
+        <button class="nav-link" data-page="appointments"><span class="nav-icon">▦</span> Agendamentos</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-card"><span class="avatar" id="user-avatar">V</span><span class="user-info"><strong id="user-name">Usuario</strong><small>Equipe da clinica</small></span><button id="logout-button" class="icon-button" aria-label="Sair do sistema" title="Sair">↪</button></div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><span class="topbar-date" id="today-label"></span><span class="topbar-greeting"> Ola, <strong id="greeting-name">Usuario</strong> <span aria-hidden="true">✦</span></span></div><div class="topbar-status"><span class="status-dot"></span> Clinica aberta</div></header>
+      <section id="page-content" class="page-content" aria-live="polite"></section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="tutor-dialog" class="modal">
+    <form id="tutor-form" class="modal-card">
+      <div class="modal-heading"><div><p class="eyebrow">CADASTRO</p><h2 id="tutor-dialog-title">Novo tutor</h2></div><button class="icon-button close-dialog" type="button" aria-label="Fechar">×</button></div>
+      <input type="hidden" name="id">
+      <label for="tutor-name">Nome completo</label><input id="tutor-name" name="name" maxlength="120" required>
+      <div class="form-row"><div><label for="tutor-cpf">CPF</label><input id="tutor-cpf" name="cpf" maxlength="20" required></div><div><label for="tutor-phone">Telefone</label><input id="tutor-phone" name="phone" maxlength="30" required></div></div>
+      <label for="tutor-email">E-mail</label><input id="tutor-email" name="email" type="email" maxlength="254" required>
+      <div class="modal-actions"><button type="button" class="button button-quiet close-dialog">Cancelar</button><button type="submit" class="button button-primary">Salvar tutor</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="pet-dialog" class="modal">
+    <form id="pet-form" class="modal-card">
+      <div class="modal-heading"><div><p class="eyebrow">CADASTRO</p><h2 id="pet-dialog-title">Novo pet</h2></div><button class="icon-button close-dialog" type="button" aria-label="Fechar">×</button></div>
+      <input type="hidden" name="id">
+      <label for="pet-name">Nome do pet</label><input id="pet-name" name="name" maxlength="100" required>
+      <label for="pet-tutor">Tutor responsavel</label><select id="pet-tutor" name="tutor_id" required></select>
+      <div class="form-row"><div><label for="pet-species">Especie</label><select id="pet-species" name="species" required><option value="">Selecione</option><option>Cachorro</option><option>Gato</option><option>Passaro</option><option>Roedor</option><option>Outro</option></select></div><div><label for="pet-breed">Raca</label><input id="pet-breed" name="breed" maxlength="100"></div></div>
+      <label for="pet-birth-date">Data de nascimento <span class="optional">(opcional)</span></label><input id="pet-birth-date" name="birth_date" type="date">
+      <div class="modal-actions"><button type="button" class="button button-quiet close-dialog">Cancelar</button><button type="submit" class="button button-primary">Salvar pet</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="appointment-dialog" class="modal">
+    <form id="appointment-form" class="modal-card">
+      <div class="modal-heading"><div><p class="eyebrow">AGENDA</p><h2>Novo agendamento</h2></div><button class="icon-button close-dialog" type="button" aria-label="Fechar">×</button></div>
+      <label for="appointment-pet">Pet</label><select id="appointment-pet" name="pet_id" required></select>
+      <label for="appointment-date">Data e horario</label><input id="appointment-date" name="appointment_date" type="datetime-local" required>
+      <label for="appointment-reason">Motivo da consulta</label><input id="appointment-reason" name="reason" maxlength="250" required>
+      <div class="modal-actions"><button type="button" class="button button-quiet close-dialog">Cancelar</button><button type="submit" class="button button-primary">Agendar consulta</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
