@@ -19,7 +19,7 @@ npm install
 npm start
 ```
 
-Abra `http://localhost:3000`. O banco SQLite e criado automaticamente em `data/clinic.sqlite` usando `saep_db.sql`, que cria e popula as quatro tabelas (`users`, `tutors`, `pets` e `appointments`) com tres registros iniciais em cada uma.
+Abra `http://localhost:3000`. O banco SQLite e criado automaticamente em `data/clinic.sqlite` usando `saep_db.sql`, que cria as quatro tabelas (`users`, `tutors`, `pets` e `agendamentos`) .
 
 
 ## Acesso de demonstracao
@@ -28,7 +28,7 @@ Abra `http://localhost:3000`. O banco SQLite e criado automaticamente em `data/c
 - Senha: `admin123`
 
 Os tres usuarios demonstracao usam a senha 'admin123'
-
+ex:
 Rafael Lima
 rafael@vetcare.local
 admin123
